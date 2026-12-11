@@ -81,7 +81,7 @@ export default function SealBurst({ fire, origin }: { fire: boolean; origin: Rea
     };
     const halo = (r: number, a: number) => {
       const g = ctx.createRadialGradient(ox, oy, 0, ox, oy, r);
-      g.addColorStop(0, `rgba(255,248,228,${a})`); g.addColorStop(0.35, `rgba(250,222,160,${a * 0.5})`); g.addColorStop(1, "rgba(240,204,130,0)");
+      g.addColorStop(0, `rgba(254,229,245,${a})`); g.addColorStop(0.35, `rgba(248,162,216,${a * 0.5})`); g.addColorStop(1, "rgba(237,133,199,0)");
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(ox, oy, r, 0, 6.28); ctx.fill();
     };
 
@@ -100,7 +100,7 @@ export default function SealBurst({ fire, origin }: { fire: boolean; origin: Rea
       const rp = (f - GATHER) / 80;
       if (rp > 0 && rp < 1) {
         const e = 1 - Math.pow(1 - rp, 3);
-        ctx.strokeStyle = `rgba(242,214,156,${0.55 * Math.pow(1 - rp, 1.3)})`; ctx.lineWidth = 1.2 * k;
+        ctx.strokeStyle = `rgba(240,158,210,${0.55 * Math.pow(1 - rp, 1.3)})`; ctx.lineWidth = 1.2 * k;
         ctx.beginPath(); ctx.arc(ox, oy, (30 + e * 260) * k, 0, 6.28); ctx.stroke();
       }
 

@@ -18,14 +18,14 @@ export const defaultWedding = {
   nameImageLight: "/monogram/couple-name-light.webp",
   hashtag: "#RalphAndJuna2027", // the couple's wedding hashtag ("" hides it)
 
-  // ISO date with Philippine timezone offset (+08:00) — ceremony at 1:30 PM, reception to follow
-  dateISO: "2027-01-22T13:30:00+08:00",
+  // ISO date with Philippine timezone offset (+08:00) — ceremony at 2:00 PM, reception to follow
+  dateISO: "2027-01-22T14:00:00+08:00",
   dateLabel: "January 22, 2027",
   endISO: "2027-01-22T21:00:00+08:00", // after the reception (for search engines' event listing)
 
   meta: {
     title: "Ralph & Juna · January 22, 2027 · Wedding Invitation",
-    description: "Together with their families, Ralph & Juna joyfully invite you to celebrate their wedding on Friday, January 22, 2027 — ceremony at 1:30 PM at San Carlos Borromeo Parish Church, Isulan, Sultan Kudarat, and reception to follow at SK Convention Center, Tacurong City. Open your invitation and kindly RSVP.",
+    description: "Together with their families, Ralph & Juna joyfully invite you to celebrate their wedding on Friday, January 22, 2027 — ceremony at 2:00 PM at San Carlos Borromeo Parish Church, Isulan, Sultan Kudarat, and reception to follow at SK Convention Center, Tacurong City. Open your invitation and kindly RSVP.",
     // link preview shown in Messenger, Viber, WhatsApp, iMessage… (og/link-preview-ralph-juna.jpg, a 1200px JPG made from og/LinkPreview.png)
     image: "/og/link-preview-ralph-juna.jpg",
     imageWidth: 1200, // the real size of the picture above, sent with the preview so apps can lay it out before loading it
@@ -33,14 +33,14 @@ export const defaultWedding = {
   },
 
   // Background music (loops after the envelope opens)
-  music: "/audio/Mazzy%20Star%20-%20Fade%20Into%20You%20(Official%20Stereo%20Instrumental).mp3",
+  music: "/audio/Through%20The%20Years%20-%20Mark%20Carpio%20%5BOfficial%20Music%20Video%5D.mp3",
 
   // Ceremony at the parish church, reception at the convention center (components/Venues.tsx shows them as two venues).
   ceremony: {
     label: "Ceremony",
     name: "San Carlos Borromeo Parish Church",
     address: "Isulan, Sultan Kudarat",
-    time: "1:30 PM",
+    time: "2:00 PM",
     image: "ceremony",
     images: ["/images/details/ceremony.webp"] as string[],
     mapUrl: "https://www.google.com/maps/search/?api=1&query=San+Carlos+Borromeo+Parish+Church+Isulan+Sultan+Kudarat",
@@ -85,8 +85,8 @@ export const defaultWedding = {
 
   // Order of the day (edit times in the dashboard)
   schedule: [
-    { time: "1:00 PM", label: "Guest Arrival", place: "San Carlos Borromeo Parish Church", note: "Kindly be seated 30 minutes before the ceremony" },
-    { time: "1:30 PM", label: "Wedding Ceremony", place: "San Carlos Borromeo Parish Church" },
+    { time: "1:30 PM", label: "Guest Arrival", place: "San Carlos Borromeo Parish Church", note: "Kindly be seated 30 minutes before the ceremony" },
+    { time: "2:00 PM", label: "Wedding Ceremony", place: "San Carlos Borromeo Parish Church" },
     { time: "To follow", label: "Reception", place: "SK Convention Center, Tacurong City", icon: "program" },
   ] as { time: string; label: string; place?: string; note?: string; icon?: string }[], // place = location; icon: picked from the label (lib/timeline.ts), or name one
 
@@ -167,16 +167,16 @@ export const defaultWedding = {
         title: "Principal Sponsors",
         gentlemen: "Black suit & gray necktie",
         ladies: "Long gown in shades of gray",
-        colors: ["#2B2B2E", "#5E6066", "#8E9096", "#B9BBC0", "#D9DADD"],
+        colors: ["#5E6066", "#8E9096", "#B9BBC0", "#D9DADD"],
         note: "Shades of gray for our Ninangs",
         image: "/images/details/principalsponsors.webp",
         hidden: false,
       },
       {
         title: "Secondary Sponsors",
-        gentlemen: "Black suit & dark blue necktie",
+        gentlemen: "Black suit & black necktie",
         ladies: "Long gown in midnight blue",
-        colors: ["#2B2B2E", "#1F2B4D", "#191970"],
+        colors: [],
         image: "/images/details/secondarysponsors.webp",
         hidden: false,
       },
@@ -218,7 +218,7 @@ export const defaultWedding = {
   // label = heading on the site, ask = the "Will you be …?" text. e.g. { label: "Candle Sponsors", ask: "our candle sponsor" }
   customRoles: [] as CustomRole[],
   // the line under "The Entourage" heading: the two families' surnames ("" = none)
-  entourageFamilies: "Maniago & Kinazo Families",
+  entourageFamilies: "",
   // The approved Entourage. The "Invites" tab of the Google Sheet (lib/content.ts) wins as soon as it has anyone in it;
   // while it is empty, this list is shown. Principal Sponsors: one person per line, Ninong (gentlemen, left) and Ninang (ladies, right); a Ninong followed
   // by a Ninang share a row as a couple, anyone else sits alone on their own side. Order = the printed entourage.
@@ -227,10 +227,10 @@ export const defaultWedding = {
     { name: "Mrs. Beverly N. Maniago", nickname: "", role: "Parent of the Groom", status: "approved" },
     { name: "PCMS Junfel A. Kinazo (Ret.)", nickname: "", role: "Parent of the Bride", status: "approved" },
     { name: "Mrs. Nancy L. Kinazo", nickname: "", role: "Parent of the Bride", status: "approved" },
-    { name: "Sec. Suharto T. Mangudadatu, Ph.D.", nickname: "", role: "Ninong", status: "approved" },
+    { name: "Hon. Suharto T. Mangudadatu, Ph.D", nickname: "", role: "Ninong", status: "approved" },
     { name: "Hon. Bai Mariam S. Mangudadatu", nickname: "", role: "Ninang", status: "approved" },
     { name: "Hon. Charles Federic R. Ploteña", nickname: "", role: "Ninong", status: "approved" },
-    { name: "Hon. Anabelle Midtimbang-Ploteña", nickname: "", role: "Ninang", status: "approved" },
+    { name: "Hon. Annabelle Midtimbang-Ploteña", nickname: "", role: "Ninang", status: "approved" },
     { name: "Hon. Atty. Arnold H. Armada", nickname: "", role: "Ninong", status: "approved" },
     { name: "Hon. Bai Rihan M. Sakaluran", nickname: "", role: "Ninang", status: "approved" },
     { name: "Hon. Elizer David Segura, MPA", nickname: "", role: "Ninong", status: "approved" },
@@ -247,7 +247,7 @@ export const defaultWedding = {
     { name: "COL. Noel U. Kinazo (Ret.)", nickname: "", role: "Ninong", status: "approved" },
     { name: "Mrs. Cora Kinazo", nickname: "", role: "Ninang", status: "approved" },
     { name: "COL. Ferdinand Buscato (Ret.)", nickname: "", role: "Ninong", status: "approved" },
-    { name: "Dra. Lorrevi Joy A. Delfin", nickname: "", role: "Ninang", status: "approved" },
+    { name: "Dra. Lorrevi Joy Delfin-Buscato", nickname: "", role: "Ninang", status: "approved" },
     { name: "PLTCOL. Richard F. Buletic", nickname: "", role: "Ninong", status: "approved" },
     { name: "Dra. Arlene Reyes-Buletic", nickname: "", role: "Ninang", status: "approved" },
     { name: "PLTCOL. Basman Macarangal Jr.", nickname: "", role: "Ninong", status: "approved" },
@@ -262,7 +262,7 @@ export const defaultWedding = {
     { name: "Mrs. Liezl Kinazo", nickname: "", role: "Ninang", status: "approved" },
     { name: "Atty. Renato Consebit", nickname: "", role: "Ninong", status: "approved" },
     { name: "Mrs. Arvie Consebit", nickname: "", role: "Ninang", status: "approved" },
-    { name: "PO1 Ceasar Ian Aquino", nickname: "", role: "Candle Sponsor", status: "approved" },
+    { name: "Pat. Ceasar Ian Aquino", nickname: "", role: "Candle Sponsor", status: "approved" },
     { name: "Mrs. Krizza Marie K. Aquino", nickname: "", role: "Candle Sponsor", status: "approved" },
     { name: "Mr. Mark Jim G. Basilango, RN", nickname: "", role: "Veil Sponsor", status: "approved" },
     { name: "Mrs. Charity Hope S. Basilango, RN", nickname: "", role: "Veil Sponsor", status: "approved" },
@@ -295,11 +295,12 @@ export const defaultWedding = {
     { name: "Karl Alfred P. Natividad", nickname: "", role: "Bible Bearer", status: "approved" },
     { name: "Rico D. Odiaman", nickname: "", role: "Ring Bearer", status: "approved" },
     { name: "James Lawrence N. Goroy", nickname: "", role: "Coin Bearer", status: "approved" },
-    { name: "Anaiah Brielle K. Aquino", nickname: "", role: "Banner Bearer", status: "approved" },
+    { name: "Kaiden Rhys G. Maniago", nickname: "", role: "Banner Bearer for the Groom", status: "approved" },
+    { name: "Anaiah Brielle K. Aquino", nickname: "", role: "Banner Bearer for the Groom", status: "approved" },
+    { name: "Mrs. Felisa A. Kinazo", nickname: "", role: "Banner Bearer for the Bride", status: "approved" },
     { name: "Eliana Felicity S. Basilango", nickname: "", role: "Flower Girl", status: "approved" },
     { name: "Krizarian Bless D. Dichosa", nickname: "", role: "Flower Girl", status: "approved" },
     { name: "Olivia Ysabel G. Matinong", nickname: "", role: "Flower Girl", status: "approved" },
-    { name: "Kaiden Rhys G. Maniago", nickname: "", role: "Flower Girl", status: "approved" },
   ] as Invite[],
   // Shown under the Entourage, each person with their part (not personal invites: some also have a role above).
   crew: [] as CrewGroup[],
@@ -308,10 +309,10 @@ export const defaultWedding = {
     "We invite you to join us as we receive the blessing of God on our marriage and share the joy of this beautiful beginning of our life together.",
 
   rsvp: {
-    deadline: "December 22, 2026",
+    deadline: "January 2, 2027",
     // "A note on guests"
     message:
-      "Our wedding is strictly by personal invitation only, with a limited number of guests. Only guests included in our official guest list will be allowed to enter — plus ones are not allowed unless personally invited. Kindly confirm your attendance through this website on or before December 22, 2026.",
+      "Our wedding is strictly by personal invitation only, with a limited number of guests. Only guests included in our official guest list will be allowed to enter — plus ones are not allowed unless personally invited. Kindly confirm your attendance through this website on or before January 2, 2027.",
     maxGuests: 1,
     // "input": guests type their own name. "search": guests find their name in the guest list below
     // (encoded in the dashboard) and confirm pax, phone number and message. The list never reaches the browser.
@@ -341,11 +342,11 @@ export const defaultWedding = {
       { title: "Strictly Formal Attire", text: "Gentlemen: long sleeves polo and slacks. Ladies: long dress or gown — in pastel pink, pastel blue or beige." },
       { title: "By Personal Invitation Only", text: "Our celebration is strictly by personal invitation, with a limited number of guests. Only guests on our official guest list will be admitted." },
       { title: "Plus One", text: "Plus ones are not allowed unless personally invited. Guests not found on the guest list will not be admitted." },
-      { title: "Arrival", text: "Kindly arrive at San Carlos Borromeo Parish Church, Isulan, by 1:00 PM. The wedding ceremony begins at 1:30 PM." },
+      { title: "Arrival", text: "Kindly arrive at San Carlos Borromeo Parish Church, Isulan, by 1:30 PM. The wedding ceremony begins at 2:00 PM." },
       { title: "Reception", text: "After the ceremony, join us at SK Convention Center, along the National Highway, EJC, Montilla, Tacurong City." },
       { title: "Gift Guide", text: "Your prayers and presence are what we wish for above all else. However, monetary gifts for our future as we begin married life would be much appreciated." },
       { title: "Unplugged Ceremony", text: "We kindly ask for minimal photography during the ceremony, and please avoid blocking our official photographers. Feel free to take pictures after the vows and share them with #RalphAndJuna2027." },
-      { title: "RSVP", text: "Kindly confirm your attendance through our website on or before December 22, 2026." },
+      { title: "RSVP", text: "Kindly confirm your attendance through our website on or before January 2, 2027." },
     ] as { title: string; text: string }[],
   },
 
@@ -375,10 +376,10 @@ export const defaultWedding = {
   snap: {
     eyebrow: "Snap & Share",
     title: "Capture the Moments",
-    intro: "Scan to open our invitation, share it with family and friends, and send us the photos you take on our day.",
+    intro: "Send us the photos you take on our day — we would love to see our celebration through your eyes.",
     albumUrl: "",
-    scan: true, // QR code + "Save QR"
-    share: true, // share buttons, copy link, hashtag
+    scan: false, // QR code + "Save QR" ("open the invitation on any phone")
+    share: false, // share buttons, copy link, hashtag
     uploads: true, // guests send their photos
   },
 
@@ -398,7 +399,7 @@ export const defaultWedding = {
   // Page layout: order of the sections between the hero and the footer, and which are switched off.
   layout: {
     order: [...DEFAULT_ORDER] as string[],
-    hidden: ["explore"] as string[], // Explore: no places listed for this wedding
+    hidden: ["explore", "story", "stay"] as string[], // Explore: no places listed; Love Story and Where to Stay removed at the couple's request
     // sections left out on personal invite links (?to=…). RSVP by default: their Yes/No on the letter is their reply.
     inviteHidden: ["rsvp"] as string[],
   },
@@ -462,10 +463,9 @@ export const defaultWedding = {
       "/images/portrait/couples%20(15).webp",
       "/images/portrait/couples%20(21).webp",
     ] as string[],
+    // "Our Story in Frames" swipe carousel: 5 portrait photos
     gallery: [
-      "/images/g1-m.webp", "/images/g2-d.webp", "/images/g3-m.webp", "/images/g4-d.webp",
-      "/images/g5-m.webp", "/images/g6-d.webp", "/images/g7-m.webp", "/images/g8-d.webp",
-      "/images/g9-m.webp", "/images/g10-d.webp", "/images/g11-m.webp", "/images/g12-d.webp",
+      "/images/g1-m.webp", "/images/g3-m.webp", "/images/g5-m.webp", "/images/g7-m.webp", "/images/g9-m.webp",
     ] as string[],
     // hero background slideshow (crossfades in a loop); phone = portrait, computer = landscape.
     // Photos used in Save the Date are skipped automatically (components/Hero.tsx).

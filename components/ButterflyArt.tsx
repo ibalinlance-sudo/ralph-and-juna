@@ -1,6 +1,6 @@
 // The butterfly drawing, shared by the envelope (EnvButterflies) and the garden (ButterflyGarden).
 // Wings flap in 3D through CSS (globals.css .bfly); --flap sets the wingbeat.
-// Five tones from the wedding motif (Pastel Pink #E8BFB2 · Pastel Blue #A9C9E8 · Beige #DCCBB0): pastel pink,
+// Five tones from the wedding motif (Pastel Pink #EBAFD5 · Pastel Blue #E0A9E8 · Beige #DBB1CC): pastel pink,
 // dusty rose, pastel blue, powder blue and champagne beige. Each wing deepens toward the body and the edge,
 // so the pastel butterflies stay visible on the pale pink pages.
 
@@ -9,11 +9,11 @@ type Tone = {
   stroke: string; band: string; vein: string; eye: string; spot: string;
 };
 export const BUTTERFLY_TONES: Tone[] = [
-  { wing: ["#b8687a", "#d98f98", "#e8bfb2", "#f6dcd4", "#c27a86"], stroke: "#9e5668", band: "#a85a6c", vein: "#8a4658", eye: "#94506a", spot: "#fff6f3" }, // pastel pink
-  { wing: ["#4f7fae", "#7ea9d6", "#a9c9e8", "#d6e6f5", "#6290c0"], stroke: "#3f6c98", band: "#466f9c", vein: "#345a82", eye: "#3d6690", spot: "#f4f9ff" }, // pastel blue
-  { wing: ["#a9895a", "#c8ac80", "#dccbb0", "#f0e6d4", "#b89a6a"], stroke: "#937649", band: "#9c7e50", vein: "#7c6442", eye: "#8a6e48", spot: "#fffaf2" }, // champagne beige
-  { wing: ["#a04f66", "#c97487", "#e3a3ac", "#f4d0d2", "#b25f74"], stroke: "#8a4256", band: "#94475c", vein: "#723648", eye: "#7e3c52", spot: "#fff3f4" }, // dusty rose
-  { wing: ["#5a74a8", "#8aa0d0", "#b4c8e8", "#dce5f5", "#6c84b8"], stroke: "#4a6194", band: "#506898", vein: "#3c507a", eye: "#465c8c", spot: "#f5f8ff" }, // powder blue
+  { wing: ["#bd639c", "#dd8bbf", "#ebafd5", "#f8d2ea", "#c676a9"], stroke: "#a25285", band: "#ad558d", vein: "#8e4272", eye: "#984c7c", spot: "#fff3fb" }, // pastel pink
+  { wing: ["#a14fae", "#ca7ed6", "#e0a9e8", "#f1d6f5", "#b362c0"], stroke: "#8c3f98", band: "#91469c", vein: "#783482", eye: "#853d90", spot: "#fef4ff" }, // pastel blue
+  { wing: ["#a75c8c", "#c682ad", "#dbb1cc", "#efd5e6", "#b66c9b"], stroke: "#914b77", band: "#9a5280", vein: "#7b4366", eye: "#884a71", spot: "#fff2fa" }, // champagne beige
+  { wing: ["#a54a84", "#ce6fab", "#e79fcd", "#f6cee7", "#b75a95"], stroke: "#8e3e71", band: "#994279", vein: "#76325d", eye: "#823867", spot: "#fff3fb" }, // dusty rose
+  { wing: ["#9e5aa8", "#c78ad0", "#e1b4e8", "#f2dcf5", "#ae6cb8"], stroke: "#8a4a94", band: "#8e5098", vein: "#723c7a", eye: "#83468c", spot: "#fef5ff" }, // powder blue
 ];
 const toneOf = (i: number) => BUTTERFLY_TONES[((i % BUTTERFLY_TONES.length) + BUTTERFLY_TONES.length) % BUTTERFLY_TONES.length];
 

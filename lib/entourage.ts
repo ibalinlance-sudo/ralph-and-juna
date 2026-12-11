@@ -65,6 +65,8 @@ export function slotOf(role: string, custom: CustomRole[] = []): Slot | null {
   if (/ninang|godmother/.test(r)) return { group: "ninangs" };
   // "Principal Sponsor" without ninong/ninang goes with the ninongs (left column)
   if (/ninong|godfather|principal\s*sponsor/.test(r)) return { group: "ninongs" };
+  // banner bearers come in two parts: for the groom and for the bride
+  if (/banner/.test(r) && /groom|bride/.test(r)) return { group: "bearers", sub: `Banner Bearer for the ${/groom/.test(r) ? "Groom" : "Bride"}` };
   const bearer = r.match(/(?:^|\s)(?!(?:our|the|a|my)\s)([a-z]+)\s+bearer/);
   if (bearer || /\bbearer\b/.test(r)) return { group: "bearers", sub: title(bearer ? `${bearer[1]} bearer` : "bearer") };
   if (/flower\s*girl/.test(r)) return { group: "flowerGirls" };

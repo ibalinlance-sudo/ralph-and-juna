@@ -2,12 +2,12 @@
 // is drawn from the palette built here; light and dark tones are derived from the chosen colours.
 
 export const OPENING_COLORS: { key: string; label: string; hint: string; def: string }[] = [
-  { key: "envelope", label: "Envelope", hint: "The paper of the envelope and its flap", def: "#1f2b4d" },
-  { key: "stripe1", label: "Liner stripe 1", hint: "Dark stripe inside the envelope", def: "#f1cfd2" },
-  { key: "stripe2", label: "Liner stripe 2", hint: "Light stripe inside the envelope", def: "#fbf1ee" },
-  { key: "petal", label: "Liner flowers", hint: "Peonies and leaves printed on the liner", def: "#c0364f" },
-  { key: "ink", label: "Flower outlines", hint: "Line drawing of the liner flowers", def: "#7d1631" },
-  { key: "seal", label: "Wax seal", hint: "The seal that cracks open", def: "#8e1b36" },
+  { key: "envelope", label: "Envelope", hint: "The paper of the envelope and its flap", def: "#471f4d" },
+  { key: "stripe1", label: "Liner stripe 1", hint: "Dark stripe inside the envelope", def: "#f3cde5" },
+  { key: "stripe2", label: "Liner stripe 2", hint: "Light stripe inside the envelope", def: "#fcedf6" },
+  { key: "petal", label: "Liner flowers", hint: "Peonies and leaves printed on the liner", def: "#c82e90" },
+  { key: "ink", label: "Flower outlines", hint: "Line drawing of the liner flowers", def: "#831059" },
+  { key: "seal", label: "Wax seal", hint: "The seal that cracks open", def: "#951466" },
 ];
 
 const HEX = /^#[0-9a-f]{6}$/i;

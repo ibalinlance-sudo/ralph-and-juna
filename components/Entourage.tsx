@@ -101,13 +101,7 @@ function Single({ col }: { col: Col }) {
   );
 }
 
-/** "Matron of Honor", "Maid of Honor", or both when there is one of each. */
-const honorTitle = (roles: string[]) => {
-  const matron = roles.some((r) => /matron/i.test(r)), maid = roles.some((r) => !/matron/i.test(r));
-  return matron && maid ? "Matron & Maid of Honor" : matron ? "Matron of Honor" : "Maid of Honor";
-};
-
-const BEARER_ORDER = ["Bible Bearer", "Ring Bearer", "Coin Bearer", "Banner Bearer"];
+const BEARER_ORDER = ["Bible Bearer", "Ring Bearer", "Coin Bearer", "Banner Bearer", "Banner Bearer for the Groom", "Banner Bearer for the Bride"];
 
 export default function Entourage() {
   const wedding = useWedding();
@@ -120,7 +114,12 @@ export default function Entourage() {
 
   // bearers: Bible, Ring, Coin first (in that order), then any other bearer title
   const bearerTitles = [...new Set([...BEARER_ORDER, ...g.bearers.map((m) => m.sub ?? "Bearer")])];
-  const bearers: Col[] = bearerTitles.map((t) => ({ title: t, names: g.bearers.filter((m) => (m.sub ?? "Bearer") === t).map((m) => m.invite.name) }));
+  const bearers: Col[] = bearerTitles.map((t) => {
+    const ns = g.bearers.filter((m) => (m.sub ?? "Bearer") === t).map((m) => m.invite.name);
+    return { title: ns.length > 1 ? t.replace(/\bBearer\b/, "Bearers") : t, names: ns }; // "Banner Bearers for the Groom"
+  });
+  // Matron of Honor and Maid of Honor each get their own heading
+  const honor = (matron: boolean) => g.maidOfHonor.filter((m) => /matron/i.test(m.invite.role) === matron).map((m) => m.invite.name);
   const extra = customGroups(g.custom, wedding.customRoles).map((c) => ({ title: c.label, names: c.members.map((m) => m.invite.name) }));
   const chunks = <T,>(a: T[], n: number) => Array.from({ length: Math.ceil(a.length / n) }, (_, i) => a.slice(i * n, i * n + n));
 
@@ -146,7 +145,8 @@ export default function Entourage() {
             { title: "Veil Sponsors", names: names("veilSponsors") },
             { title: "Cord Sponsors", names: names("cordSponsors") },
           ]} />
-          <Pair left={{ title: "Best Man", names: names("bestMan") }} right={{ title: honorTitle(g.maidOfHonor.map((m) => m.invite.role)), names: names("maidOfHonor") }} />
+          {g.bestMan.length > 0 && <Single col={{ title: "Best Man", names: names("bestMan") }} />}
+          <Pair left={{ title: "Matron of Honor", names: honor(true) }} right={{ title: "Maid of Honor", names: honor(false) }} />
           <Pair left={{ title: "Groomsmen", names: names("groomSquad") }} right={{ title: "Bridesmaids", names: names("brideSquad") }} />
           {chunks(bearers.filter((b) => b.names.length), 3).map((row, i) => <Trio key={`b${i}`} cols={row} />)}
           {g.flowerGirls.length > 0 && <Single col={{ title: "Flower Girls", names: names("flowerGirls") }} />}

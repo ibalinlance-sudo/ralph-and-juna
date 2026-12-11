@@ -11,8 +11,8 @@ export default async function manifest(): Promise<MetadataRoute.Manifest> {
     description: w.meta.description,
     start_url: "/",
     display: "standalone",
-    background_color: "#fbf1ee",
-    theme_color: "#7d1631",
+    background_color: "#fcedf6",
+    theme_color: "#831059",
     icons: [
       { src: "/icon-192.png", sizes: "192x192", type: "image/png", purpose: "maskable" },
       { src: "/icon-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },

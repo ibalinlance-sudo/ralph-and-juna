@@ -1,6 +1,7 @@
 import { defaultWedding, mergeContent, type Wedding } from "./wedding";
 import { appsScriptConfigured, scriptGet } from "./appsScript";
 import { normalizeInvites } from "./entourage";
+import { repairLibraryPaths } from "./library";
 
 export const CONTENT_TAG = "wedding-content";
 
@@ -28,12 +29,20 @@ export async function getContent(opts: { fresh?: boolean } = {}): Promise<Loaded
         if (v && typeof v === "object" && !Array.isArray(v)) (content.photos.slots as Record<string, unknown>)[k] = { ...v };
       }
     }
+    // a Dress Code saved before the current revision (lib/wedding.ts dressCode.rev) gives way to the built-in one,
+    // palette included; saving from the dashboard afterwards stores the new revision, so later edits stick
+    const savedDress = (res.content as { dressCode?: { rev?: number } } | undefined)?.dressCode;
+    if (savedDress && savedDress.rev !== defaultWedding.dressCode.rev) {
+      content.dressCode = defaultWedding.dressCode;
+      content.motif = defaultWedding.motif;
+    }
     const sheetInvites = normalizeInvites(res.invites); // [] until the Invites tab exists
     content.invites = sheetInvites.length ? sheetInvites : defaultWedding.invites; // the built-in entourage until the tab has names
     // the current Code.gs always sends `invites` (null when the tab is missing); older deployments don't send it
     const invitesSource: InvitesSource = Array.isArray(res.invites) ? "sheet" : res.invites === null ? "no-tab" : "old-script";
     if (invitesSource !== "sheet") console.warn(`Invite names not loaded from Google: ${invitesSource === "no-tab" ? "the sheet has no \"Invites\" tab — run setup() in Apps Script" : "the deployed Apps Script is an older version — redeploy google-apps-script/Code.gs as a New version"}.`);
-    return { ...content, invitesSource };
+    // links to deleted photos (saved before the photo folders were replaced) point to existing ones instead
+    return repairLibraryPaths({ ...content, invitesSource });
   } catch (e) {
     console.error("Could not load content from Apps Script — using defaults.", e);
     return defaultWedding;

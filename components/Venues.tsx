@@ -4,6 +4,7 @@ import Image from "next/image";
 import qrcode from "qrcode-generator";
 import { useWedding, usePhotoSlot } from "./WeddingProvider";
 import Timeline from "./Timeline";
+import Photo from "./Photo";
 import SectionDeco from "./SectionDeco";
 
 const SLIDE_MS = 5000;
@@ -129,10 +130,17 @@ export default function Venues() {
         </div>
 
         {wedding.schedule.length > 0 && (
-          <div className="schedule">
-            <header className="sec-head reveal">
-              <p className="eyebrow">Order of the Day</p>
-            </header>
+          <div className="schedule grain">
+            {/* photo banner that fades into the band, like "What to Wear" */}
+            <div className="dress-hero sched-hero">
+              <div className="bg-photo"><Photo name="schedule" alt="" /></div>
+              <div className="shade" />
+              <div className="inner reveal">
+                <p className="eyebrow">The Program</p>
+                <h2 className="title">Order of the <em>Day</em></h2>
+                <div className="rule" />
+              </div>
+            </div>
             <Timeline items={wedding.schedule} />
           </div>
         )}

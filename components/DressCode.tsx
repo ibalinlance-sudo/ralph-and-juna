@@ -52,6 +52,26 @@ export default function DressCode() {
           </figure>
         )}
         <div className="narrow">
+          {/* like the printed guide: each group in turn — its name, what the gentlemen and ladies wear, then the
+              attire illustration — and the guests' colors at the end */}
+          {groups.length > 0 && (
+            <div className="dress-looks">
+              {groups.map((g, i) => (
+                <article key={g.title + i} className="dress-look reveal">
+                  <h3 className="dress-look-title">{g.title}</h3>
+                  {g.gentlemen && <p className="dress-look-line"><b>Male:</b> {highlightAttire(g.gentlemen)}</p>}
+                  {g.ladies && <p className="dress-look-line"><b>Female:</b> {highlightAttire(g.ladies)}</p>}
+                  {g.image && <img className="dress-look-img" src={g.image} alt={`${g.title} attire`} loading="lazy" decoding="async" />}
+                  {g.colors.length > 0 && (
+                    <div className="dress-look-colors" aria-label={`${g.title} colors`}>
+                      {g.colors.map((c, k) => <span key={c + k} className="motif-dot" style={{ background: c }} title={c} />)}
+                    </div>
+                  )}
+                  {g.note && <p className="dress-look-note">{g.note}</p>}
+                </article>
+              ))}
+            </div>
+          )}
           {dc.kind && <p className="dress-kind reveal">{dc.kind}</p>}
           {showMotif && (
             <div className="motif reveal d1">
@@ -64,33 +84,6 @@ export default function DressCode() {
             </div>
           )}
           {dc.intro && <DressNote text={dc.intro} />}
-          {/* each group as an open card: its attire picture always on show, then what to wear and the palette */}
-          {groups.length > 0 && (
-            <div className="dress-cards">
-              {groups.map((g, i) => (
-                <article key={g.title + i} className="dress-card reveal">
-                  <h3 className="dress-card-title">{g.title}</h3>
-                  {g.image && <img className="acc-img" src={g.image} alt={`${g.title} attire`} loading="lazy" decoding="async" />}
-                  {(g.gentlemen || g.ladies) && (
-                    <div className="attire">
-                      {g.gentlemen && <div className="attire-col"><h4>Gentlemen</h4><p>{highlightAttire(g.gentlemen)}</p></div>}
-                      {g.gentlemen && g.ladies && <span className="attire-sep" aria-hidden />}
-                      {g.ladies && <div className="attire-col"><h4>Ladies</h4><p>{highlightAttire(g.ladies)}</p></div>}
-                    </div>
-                  )}
-                  {g.colors.length > 0 && (
-                    <div className="swatches">
-                      <small>Palette</small>
-                      <span className="swatch-row">
-                        {g.colors.map((c, k) => <span key={c + k} className="swatch" style={{ background: c, ["--k" as string]: k }} title={c} />)}
-                      </span>
-                    </div>
-                  )}
-                  {g.note && <p className="acc-note">{g.note}</p>}
-                </article>
-              ))}
-            </div>
-          )}
         </div>
       </div>
     </section>

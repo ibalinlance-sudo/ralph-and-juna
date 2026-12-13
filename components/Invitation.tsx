@@ -6,7 +6,7 @@ import Monogram from "./Monogram";
 export default function Invitation() {
   const wedding = useWedding();
   return (
-    <section id="invitation" className="invite center">
+    <section id="invitation" className="invite grain center">
       <div className="invite-card narrow reveal">
         <span className="invite-mono" aria-hidden><Monogram /></span>
         <p className="eyebrow">With Grateful Hearts</p>

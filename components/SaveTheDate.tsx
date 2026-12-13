@@ -5,6 +5,7 @@ import Photo from "./Photo";
 import { useWedding } from "./WeddingProvider";
 import { IconCalendar } from "./Icons";
 import { defaultWedding } from "@/lib/wedding";
+import { useBrokenImages } from "./useBrokenImages";
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const DOW = ["S", "M", "T", "W", "T", "F", "S"];
@@ -30,7 +31,11 @@ export default function SaveTheDate() {
   // a Save the Date phone photo picked in the dashboard (Section photos) leads the slideshow
   const sdM = wedding.photos.slots.savedate?.m;
   const customM = sdM && sdM !== defaultWedding.photos.slots.savedate.m ? sdM : undefined;
-  const slides = [customM, ...(wedding.photos.savedateSlides ?? []).filter((s) => s !== customM)].filter(Boolean) as string[];
+  const wanted = [customM, ...(wedding.photos.savedateSlides ?? []).filter((s) => s !== customM)].filter(Boolean) as string[];
+  // photos that fail to load (e.g. a saved link to a deleted file) are skipped; if none are left, the built-in portraits are used
+  const broken = useBrokenImages([...wanted, ...defaultWedding.photos.savedateSlides]);
+  const ok = wanted.filter((s) => !broken.has(s));
+  const slides = ok.length ? ok : defaultWedding.photos.savedateSlides.filter((s) => !broken.has(s));
   const [slide, setSlide] = useState(0);
   useEffect(() => {
     if (slides.length < 2) return;
@@ -40,14 +45,14 @@ export default function SaveTheDate() {
   const alt = `${wedding.groom} and ${wedding.bride}`;
 
   return (
-    <section id="save-the-date" className={`savedate ${slides.length ? "has-slides" : ""}`}>
+    <section id="save-the-date" className={`savedate grain ${slides.length ? "has-slides" : ""}`}>
       <div className="sd-photo">
         <div className="bg-photo sd-static"><Photo name="savedate" alt={alt} /></div>
         {slides.length > 0 && (
           <div className="bg-photo sd-slides" style={{ "--slide-ms": `${SLIDE_MS}ms` } as React.CSSProperties}>
             {slides.map((src, i) => (
               <img key={src + i} className={i === slide % slides.length ? "on" : ""} src={src} alt={i === slide % slides.length ? alt : ""}
-                loading="lazy" decoding="async" />
+                loading={i < 2 ? "eager" : "lazy"} decoding="async" />
             ))}
           </div>
         )}

@@ -2,12 +2,12 @@
 // is drawn from the palette built here; light and dark tones are derived from the chosen colours.
 
 export const OPENING_COLORS: { key: string; label: string; hint: string; def: string }[] = [
-  { key: "envelope", label: "Envelope", hint: "The paper of the envelope and its flap", def: "#471f4d" },
+  { key: "envelope", label: "Envelope", hint: "The paper of the envelope and its flap", def: "#0e2038" },
   { key: "stripe1", label: "Liner stripe 1", hint: "Dark stripe inside the envelope", def: "#f3cde5" },
   { key: "stripe2", label: "Liner stripe 2", hint: "Light stripe inside the envelope", def: "#fcedf6" },
-  { key: "petal", label: "Liner flowers", hint: "Peonies and leaves printed on the liner", def: "#c82e90" },
-  { key: "ink", label: "Flower outlines", hint: "Line drawing of the liner flowers", def: "#831059" },
-  { key: "seal", label: "Wax seal", hint: "The seal that cracks open", def: "#951466" },
+  { key: "petal", label: "Liner flowers", hint: "Peonies and leaves printed on the liner", def: "#be287a" },
+  { key: "ink", label: "Flower outlines", hint: "Line drawing of the liner flowers", def: "#0e2038" },
+  { key: "seal", label: "Wax seal", hint: "The seal that cracks open", def: "#be287a" },
 ];
 
 const HEX = /^#[0-9a-f]{6}$/i;

@@ -28,13 +28,13 @@ const MAP = {
   reception: { d: D(5) },
   dresscode: { m: M(3), d: D(6) },
   entourage: { m: M(5), d: D(4) },
-  rsvp:      { m: M(16), d: D(2) },
+  rsvp:      { m: M(6), d: D(2) },
   thanks:    { m: M(1), d: D(8) },
   card:      { d: D(9) },
   // gallery
   g1: { m: M(1) }, g2: { d: D(1) }, g3: { m: M(9) }, g4: { d: D(3) },
-  g5: { m: M(19) }, g6: { d: D(6) }, g7: { m: M(14) }, g8: { d: D(8) },
-  g9: { m: M(17) }, g10: { d: D(2) }, g11: { m: M(20) }, g12: { d: D(4) },
+  g5: { m: M(7) }, g6: { d: D(6) }, g7: { m: M(10) }, g8: { d: D(8) },
+  g9: { m: M(11) }, g10: { d: D(2) }, g11: { m: M(8) }, g12: { d: D(4) },
 };
 
 const out = 'public/images';
@@ -50,12 +50,16 @@ for (const [name, src] of Object.entries(MAP)) {
 }
 
 // Small prints for the opening-screen collage (c1..c12)
-const THUMBS = [M(2), D(1), M(8), D(3), M(10), M(19), M(4), M(13), D(5), M(17), D(8), M(1)];
+const THUMBS = [M(2), D(1), M(8), D(3), M(10), M(7), M(4), M(6), D(5), M(11), D(8), M(1)];
 for (const [i, file] of THUMBS.entries()) {
   const dest = path.join(out, `c${i + 1}.webp`);
   await sharp(file).rotate().resize({ width: 520, withoutEnlargement: true }).webp({ quality: 70 }).toFile(dest);
   log(dest);
 }
+
+// menu drawer photo (components/Opening.tsx)
+await sharp(D(7)).rotate().resize(1200, 628, { fit: 'cover' }).webp({ quality: 72 }).toFile(path.join(out, 'menu-photo.webp'));
+log(path.join(out, 'menu-photo.webp'));
 
 // ───────── brand artwork ─────────
 const dec = 'public/decoration', mono = 'public/monogram';
@@ -75,7 +79,7 @@ await webp(`${dec}/Luxurious Burgundy and Navy Floral Pattern.png`, 'public/imag
 await webp(`${dec}/Pastel Classical Arches with Golden Accents.png`, `${dec}/arches.webp`, 1200, 76);
 
 // wax seal, couple name (crimson lettering + a white copy for dark photos), monogram mask
-await webp(`${mono}/seal.png`, `${mono}/seal.webp`, 560, 85, true);
+await webp(`${mono}/newsealnew.png`, `${mono}/seal.webp`, 560, 85, true); // magenta wax seal (transparent PNG)
 await webp(`${mono}/coupleName.png`, `${mono}/couple-name.webp`, 1400, 88, true);
 {
   const trimmed = await sharp(`${mono}/coupleName.png`).trim().resize({ width: 1400 }).toBuffer();

@@ -4,6 +4,7 @@ import { useWedding, useHiddenSections } from "./WeddingProvider";
 import CoupleName from "./CoupleName";
 import { weddingDate, weekdayOf } from "@/lib/date";
 import { defaultWedding, type PhotoSlot } from "@/lib/wedding";
+import { useBrokenImages } from "./useBrokenImages";
 
 const SLIDE_MS = 6500;
 
@@ -38,6 +39,14 @@ export default function Hero() {
   const lead: PhotoSlot = { m: hero.m !== defHero.m ? hero.m : undefined, d: hero.d !== defHero.d ? hero.d : undefined };
   if (lead.m || lead.d) slides.unshift({ m: lead.m ?? lead.d, d: lead.d ?? lead.m });
   if (!slides.length) slides.push(hero);
+  // skip photos that fail to load (e.g. a saved link to a deleted file): use the other crop, or drop the slide;
+  // with nothing left, fall back to the built-in hero photo so the section is never blank
+  const broken = useBrokenImages([...slides.flatMap((s) => [s.m, s.d]), defHero.m, defHero.d]);
+  const fix = (u?: string) => (u && !broken.has(u) ? u : undefined);
+  const shown = slides
+    .map((s): PhotoSlot => { const m = fix(s.m), d = fix(s.d); return { m: m ?? d, d: d ?? m }; })
+    .filter((s) => s.m || s.d);
+  if (!shown.length) shown.push(defHero);
 
   useEffect(() => {
     const target = weddingDate(wedding);
@@ -63,10 +72,10 @@ export default function Hero() {
 
   // Crossfade loop (paused for reduced motion).
   useEffect(() => {
-    if (!play || slides.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = setInterval(() => setSlide((i) => (i + 1) % slides.length), SLIDE_MS);
+    if (!play || shown.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = setInterval(() => setSlide((i) => (i + 1) % shown.length), SLIDE_MS);
     return () => clearInterval(id);
-  }, [play, slides.length]);
+  }, [play, shown.length]);
 
   // Gentle scroll parallax.
   useEffect(() => {
@@ -88,8 +97,8 @@ export default function Hero() {
   return (
     <section id="home" ref={ref} className="hero" data-play={play} style={{ "--slide-ms": `${SLIDE_MS}ms` } as React.CSSProperties}>
       <div className="hero-bg">
-        {slides.map((s, i) => (
-          <picture key={i} className={`hero-slide ${i === slide ? "on" : ""}`}>
+        {shown.map((s, i) => (
+          <picture key={i} className={`hero-slide ${i === slide % shown.length ? "on" : ""}`}>
             {s.m && s.d && <source media="(min-width: 760px)" srcSet={s.d} />}
             <img src={s.m ?? s.d} alt={i === 0 ? `${wedding.groom} and ${wedding.bride}` : ""}
               loading={i < 2 ? "eager" : "lazy"} decoding="async" fetchPriority={i === 0 ? "high" : "auto"} />
@@ -129,9 +138,9 @@ export default function Hero() {
         )}
       </div>
 
-      {slides.length > 1 && (
+      {shown.length > 1 && (
         <div className="hero-dots" aria-hidden>
-          {slides.map((_, i) => <i key={i} className={i === slide ? "on" : ""} />)}
+          {shown.map((_, i) => <i key={i} className={i === slide % shown.length ? "on" : ""} />)}
         </div>
       )}
     </section>

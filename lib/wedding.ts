@@ -72,11 +72,11 @@ export const defaultWedding = {
     chapters: [
       { when: "The beginning", title: "Two Callings", image: "/images/portrait/couples%20(8).webp",
         text: "He designs spaces where life happens; she cares for the lives within them. An architect and a doctor — two busy hearts, each walking a path that was quietly leading toward the other." },
-      { when: "Getting to know you", title: "Endless Conversations", image: "/images/portrait/couples%20(13).webp",
+      { when: "Getting to know you", title: "Endless Conversations", image: "/images/portrait/couples%20(6).webp",
         text: "Long talks over good food, laughter that made the hours disappear, and the comfort of finding someone who simply understands. Somewhere between the stories and the smiles, a friendship became something more." },
       { when: "Growing together", title: "Through Every Season", image: "/images/portrait/couples%20(10).webp",
         text: "Through busy days and quiet ones, they learned to pray together, to listen, and to choose each other again and again — building, like any good design, on a foundation that lasts." },
-      { when: "The question", title: "Forever Starts with Yes", image: "/images/portrait/couples%20(19).webp",
+      { when: "The question", title: "Forever Starts with Yes", image: "/images/portrait/couples%20(7).webp",
         text: "One unforgettable moment, one ring and one heartfelt question. Ralph asked Juna to spend the rest of her life with him — and she said yes." },
       { when: "January 22, 2027", title: "Our Forever Begins", image: "/images/portrait/couples%20(2).webp",
         text: "“So they are no longer two, but one.” — Matthew 19:6. On January 22, 2027, before God, our families and our dearest friends, we will say “I do” at San Carlos Borromeo Parish Church — and we would love for you to be there." },
@@ -148,16 +148,21 @@ export const defaultWedding = {
 
   // Guest attire color palette
   motif: [
-    { name: "Pastel Pink", hex: "#E8BFB2" },
-    { name: "Pastel Blue", hex: "#A9C9E8" },
-    { name: "Beige", hex: "#DCCBB0" },
+    { name: "Royal Blue", hex: "#10226E" },
+    { name: "Magenta", hex: "#DA489B" },
+    { name: "Pastel Pink", hex: "#EBBFCE" },
+    { name: "Champagne", hex: "#EEE0D7" },
+    { name: "Navy", hex: "#121A3F" },
   ],
 
   dressCode: {
+    // content revision: a Dress Code saved in the dashboard before this revision is replaced by the one below
+    // (lib/content.ts). Bump it when the built-in dress code must win over an older saved one.
+    rev: 2,
     subtitle: "Strictly Formal Attire", // under the title (the motif's name); "" = none
     guideImage: "", // attire illustration under the banner; "" = none
     showGuide: true,
-    kind: "Guest Attire Color Palette", // heading above the color circles; "" = none
+    kind: "", // heading above the color circles (shown right after the groups); "" = none
     showMotif: true, // the color circles
     // one item per line = a bulleted list; a line in CAPITALS = its heading. "" = none
     intro: "",
@@ -165,27 +170,25 @@ export const defaultWedding = {
     groups: [
       {
         title: "Principal Sponsors",
-        gentlemen: "Black suit & gray necktie",
-        ladies: "Long gown in shades of gray",
-        colors: ["#5E6066", "#8E9096", "#B9BBC0", "#D9DADD"],
-        note: "Shades of gray for our Ninangs",
+        gentlemen: "Black Suit & Gray Necktie",
+        ladies: "Long Gown in Shades of Gray",
+        colors: [],
         image: "/images/details/principalsponsors.webp",
         hidden: false,
       },
       {
         title: "Secondary Sponsors",
-        gentlemen: "Black suit & black necktie",
-        ladies: "Long gown in midnight blue",
+        gentlemen: "Black Suit & Dark Blue Necktie",
+        ladies: "Long Gown in Midnight Blue",
         colors: [],
         image: "/images/details/secondarysponsors.webp",
         hidden: false,
       },
       {
         title: "Guests",
-        gentlemen: "Long sleeves polo & slacks",
-        ladies: "Long dress or gown",
-        colors: ["#E8BFB2", "#A9C9E8", "#DCCBB0"],
-        note: "Pastel pink, pastel blue or beige.",
+        gentlemen: "Long Sleeves Polo & Slacks",
+        ladies: "Long Dress/Gown",
+        colors: [], // the guests' colors are the palette right under this group (motif above)
         image: "/images/details/guest.webp",
         hidden: false,
       },
@@ -335,11 +338,11 @@ export const defaultWedding = {
     title: "Wedding Reminders",
     intro: "A few notes to help everyone enjoy our celebration.",
     photos: [
-      "/images/portrait/couples%20(3).webp", "/images/portrait/couples%20(11).webp",
-      "/images/portrait/couples%20(18).webp", "/images/portrait/couples%20(20).webp",
+      "/images/portrait/couples%20(1).webp", "/images/portrait/couples%20(2).webp",
+      "/images/portrait/couples%20(3).webp", "/images/portrait/couples%20(4).webp",
     ] as string[],
     items: [
-      { title: "Strictly Formal Attire", text: "Gentlemen: long sleeves polo and slacks. Ladies: long dress or gown — in pastel pink, pastel blue or beige." },
+      { title: "Strictly Formal Attire", text: "Gentlemen: long sleeves polo and slacks. Ladies: long dress or gown — in royal blue, magenta, pastel pink, champagne or navy." },
       { title: "By Personal Invitation Only", text: "Our celebration is strictly by personal invitation, with a limited number of guests. Only guests on our official guest list will be admitted." },
       { title: "Plus One", text: "Plus ones are not allowed unless personally invited. Guests not found on the guest list will not be admitted." },
       { title: "Arrival", text: "Kindly arrive at San Carlos Borromeo Parish Church, Isulan, by 1:30 PM. The wedding ceremony begins at 2:00 PM." },
@@ -448,20 +451,22 @@ export const defaultWedding = {
       reception: { d: "/images/reception-d.webp" },
       stay: { m: "/images/portrait/couples%20(3).webp", d: "/images/landscape/couples%20(3).webp" },
       dresscode: { m: "/images/dresscode-m.webp", d: "/images/dresscode-d.webp" },
+      schedule: { d: "/images/landscape/couples%20(1).webp" }, // Order of the Day banner (used on phones too)
       entourage: { m: "/images/entourage-m.webp", d: "/images/entourage-d.webp" },
       rsvp: { m: "/images/rsvp-m.webp", d: "/images/rsvp-d.webp" },
       thanks: { m: "/images/thanks-m.webp", d: "/images/thanks-d.webp" },
-      card: { d: "/images/card-d.webp" },
+      card: { d: "/images/landscape/couples%20(11).webp" },
       // photos fanned out of the envelope, either side of the card (opening screen)
-      envLeft: { m: "/images/portrait/couples%20(5).webp" },
-      envRight: { m: "/images/portrait/couples%20(12).webp" },
-      envCenter: { m: "/images/portrait/couples%20(1).webp" },
+      envLeft: { m: "/images/portrait/couples%20(9).webp" },
+      envRight: { m: "/images/portrait/couples%20(7).webp" },
+      envCenter: { m: "/images/portrait/couples%20(11).webp" },
     } as Record<PhotoSlotKey, PhotoSlot>,
     // Save the Date top photo on phones: crossfades through these portrait photos (empty = use the slot above)
     savedateSlides: [
       "/images/portrait/couples%20(4).webp",
-      "/images/portrait/couples%20(15).webp",
-      "/images/portrait/couples%20(21).webp",
+      "/images/portrait/couples%20(10).webp",
+      "/images/portrait/couples%20(6).webp",
+      "/images/portrait/couples%20(1).webp",
     ] as string[],
     // "Our Story in Frames" swipe carousel: 5 portrait photos
     gallery: [
@@ -472,9 +477,8 @@ export const defaultWedding = {
     heroSlides: [
       { m: "/images/hero-m.webp", d: "/images/hero-d.webp" },
       { m: "/images/portrait/couples%20(5).webp", d: "/images/landscape/couples%20(9).webp" },
-      { m: "/images/portrait/couples%20(9).webp", d: "/images/landscape/couples%20(3).webp" },
-      { m: "/images/portrait/couples%20(16).webp", d: "/images/landscape/couples%20(6).webp" },
-      { m: "/images/portrait/couples%20(17).webp", d: "/images/landscape/couples%20(2).webp" },
+      { m: "/images/portrait/couples%20(3).webp", d: "/images/landscape/couples%20(3).webp" },
+      { m: "/images/portrait/couples%20(8).webp", d: "/images/landscape/couples%20(6).webp" },
     ] as { m?: string; d?: string }[],
     // opening-screen collage: exactly 12 prints (positions are fixed in CSS .c1 … .c12)
     collage: Array.from({ length: 12 }, (_, i) => `/images/c${i + 1}.webp`) as string[],
@@ -507,6 +511,7 @@ export const photoSlotInfo = {
   reception: "Reception venue",
   stay: "Where to Stay banner",
   dresscode: "Dress Code banner",
+  schedule: "Order of the Day banner",
   entourage: "Entourage banner",
   rsvp: "RSVP background",
   thanks: "Thank You background",

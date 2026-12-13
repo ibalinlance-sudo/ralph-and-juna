@@ -4,6 +4,7 @@ import { defaultWedding } from "@/lib/wedding";
 import { useWedding } from "./WeddingProvider";
 import Bubbles from "./Bubbles";
 import SectionDeco from "./SectionDeco";
+import { useBrokenImages } from "./useBrokenImages";
 
 // Background sparkles: [left %, top %, size px, twinkle s, delay s, rise px]. Fixed values so server and browser match.
 const SPARKS: [number, number, number, number, number, number][] = [
@@ -21,7 +22,11 @@ export default function Reminders() {
   const wedding = useWedding();
   const r = { ...defaultWedding.reminders, ...wedding.reminders };
   const items = (r.items ?? []).filter((it) => it.title || it.text);
-  const photos = (r.photos ?? []).filter(Boolean).slice(0, 6);
+  // photos that fail to load (e.g. a saved link to a deleted file) are skipped; none left = the built-in photos
+  const wanted = (r.photos ?? []).filter(Boolean);
+  const broken = useBrokenImages([...wanted, ...defaultWedding.reminders.photos]);
+  const ok = wanted.filter((p) => !broken.has(p));
+  const photos = (ok.length ? ok : defaultWedding.reminders.photos.filter((p) => !broken.has(p))).slice(0, 6);
 
   // The photos are dealt out of a stack once the row scrolls into view, then a "spotlight" moves from photo to photo:
   // the lit one rises, straightens and catches a sheen of light. Hover / tap a photo to bring it forward yourself.

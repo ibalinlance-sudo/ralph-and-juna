@@ -52,18 +52,18 @@ export const googleCssUrl = (names: string[], full = true) =>
   `https://fonts.googleapis.com/css2?${names.map((n) => `family=${n.replace(/ /g, "+")}${full ? ":ital,wght@0,400;0,600;1,400" : ""}`).join("&")}&display=swap`;
 
 export const COLOR_VARS: { key: string; label: string; hint: string; def: string }[] = [
-  { key: "brown", label: "Main dark color", hint: "Headings, buttons, footer and dark panels", def: "#7a1538" },
-  { key: "wine", label: "Ink accent", hint: "Script titles and letter ink", def: "#8a1a42" },
-  { key: "olive-dark", label: "Deep accent", hint: "Buttons, borders and the envelope shade", def: "#b0245a" },
+  { key: "brown", label: "Main dark color", hint: "Headings, buttons, footer and dark panels", def: "#0e2038" },
+  { key: "wine", label: "Ink accent", hint: "Script titles and letter ink", def: "#be287a" },
+  { key: "olive-dark", label: "Deep accent", hint: "Buttons, borders and the envelope shade", def: "#0e2038" },
   { key: "olive", label: "Accent", hint: "Envelope and decorative lines", def: "#e8b9c6" },
-  { key: "gold", label: "Highlight", hint: "Small ornaments and dividers", def: "#a86141" },
-  { key: "gold-soft", label: "Soft highlight", hint: "Gold accents and countdown text", def: "#d6a48a" },
+  { key: "gold", label: "Highlight", hint: "Small ornaments and dividers", def: "#be287a" },
+  { key: "gold-soft", label: "Soft highlight", hint: "Gold accents and countdown text", def: "#e07db2" },
   { key: "blush-soft", label: "Soft cream", hint: "Soft cream backgrounds", def: "#f9dff0" },
   { key: "ivory", label: "Page background", hint: "The main background of the site", def: "#f9dff0" },
   { key: "cream", label: "Light background", hint: "Cards and alternate sections", def: "#f3cde6" },
-  { key: "ink", label: "Text", hint: "Main text color", def: "#4a2230" },
-  { key: "ink-soft", label: "Soft text", hint: "Secondary text", def: "#6b3446" },
-  { key: "muted", label: "Muted text", hint: "Small captions and notes", def: "#9a6f7b" },
+  { key: "ink", label: "Text", hint: "Main text color", def: "#16243b" },
+  { key: "ink-soft", label: "Soft text", hint: "Secondary text", def: "#33425c" },
+  { key: "muted", label: "Muted text", hint: "Small captions and notes", def: "#575c75" },
 ];
 
 const HEX = /^#[0-9a-f]{6}$/i;

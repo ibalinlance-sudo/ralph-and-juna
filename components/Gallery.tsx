@@ -74,7 +74,7 @@ export default function Gallery() {
   }, [idx, go]);
 
   return (
-    <section id="gallery" className="section sec-ivory gal-sec">
+    <section id="gallery" className="section sec-cream grain gal-sec">
       <div className="container">
         <header className="sec-head reveal">
           <p className="eyebrow">Moments</p>

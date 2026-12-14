@@ -33,7 +33,7 @@ export const defaultWedding = {
   },
 
   // Background music (loops after the envelope opens)
-  music: "/audio/Through%20The%20Years%20-%20Mark%20Carpio%20%5BOfficial%20Music%20Video%5D.mp3",
+  music: "/audio/Christina%20Perri%20-%20A%20Thousand%20Years%20(Piano%20Cello%20Cover).mp3",
 
   // Ceremony at the parish church, reception at the convention center (components/Venues.tsx shows them as two venues).
   ceremony: {

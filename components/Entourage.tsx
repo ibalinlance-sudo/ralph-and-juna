@@ -29,24 +29,23 @@ function Pair({ left, right }: { left?: Col; right?: Col }) {
   );
 }
 
-/** Principal Sponsors in two columns, gentlemen (Ninong) left and ladies (Ninang) right. A Ninong followed by a
- *  Ninang in the invite list are a couple and share a row; anyone else sits alone on their own side. */
-function Sponsors({ title, people }: { title: string; people: { name: string; female: boolean }[] }) {
+/** Principal Sponsors as printed: two to a row in list order (left right-aligned, right left-aligned). A sponsor marked
+ *  solo (role "Principal Sponsor", no Ninong/Ninang) or left without a partner sits alone on the row, centred. */
+function Sponsors({ title, people }: { title: string; people: { name: string; solo: boolean }[] }) {
   if (!people.length) return null;
-  const rows: [string, string][] = [];
+  const rows: string[][] = [];
   for (let i = 0; i < people.length; i++) {
     const p = people[i], next = people[i + 1];
-    if (!p.female && next?.female) { rows.push([p.name, next.name]); i++; }
-    else rows.push(p.female ? ["", p.name] : [p.name, ""]);
+    if (!p.solo && next && !next.solo) { rows.push([p.name, next.name]); i++; }
+    else rows.push([p.name]);
   }
   return (
     <div className="ent-row ent-split reveal">
       <h3 className="ent-role">{title}</h3>
       <ul className="ent-names ent-couples">
-        {rows.map(([m, f], i) => (
-          <li key={m + f + i} style={{ ["--i" as string]: i }}>
-            <span className="is-left">{m}</span>
-            <span className="is-right">{f}</span>
+        {rows.map((r, i) => (
+          <li key={r.join("|") + i} className={r.length === 1 ? "is-solo" : undefined} style={{ ["--i" as string]: i }}>
+            {r.length === 1 ? <span>{r[0]}</span> : <><span className="is-left">{r[0]}</span><span className="is-right">{r[1]}</span></>}
           </li>
         ))}
       </ul>
@@ -138,8 +137,8 @@ export default function Entourage() {
 
           {/* "Family of the Groom" when the roles say family, else "Parents of the Groom" */}
           <Pair left={{ title: `${familyWord("parentsGroom")} of the Groom`, names: names("parentsGroom") }} right={{ title: `${familyWord("parentsBride")} of the Bride`, names: names("parentsBride") }} />
-          <Sponsors title="Principal Sponsors" people={[...g.ninongs.map((m) => ({ m, female: false })), ...g.ninangs.map((m) => ({ m, female: true }))]
-            .sort((a, b) => a.m.index - b.m.index).map(({ m, female }) => ({ name: m.invite.name, female }))} />
+          <Sponsors title="Principal Sponsors" people={[...g.ninongs, ...g.ninangs].sort((a, b) => a.index - b.index)
+            .map((m) => ({ name: m.invite.name, solo: !/ninong|ninang|godfather|godmother/i.test(m.invite.role) }))} />
           <Trio cols={[
             { title: "Candle Sponsors", names: names("candleSponsors") },
             { title: "Veil Sponsors", names: names("veilSponsors") },

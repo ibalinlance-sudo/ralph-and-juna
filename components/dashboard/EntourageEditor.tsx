@@ -1,5 +1,5 @@
 "use client";
-import type { Invite, InviteStatus, Wedding } from "@/lib/wedding";
+import { defaultWedding, type Invite, type InviteStatus, type Wedding } from "@/lib/wedding";
 import { BEARER_TYPES, GROUPS, STATUS_LABEL, groupInvites, roleFor, slotOf, statusOf, type Group, type Member } from "@/lib/entourage";
 import { Card, Grid } from "./fields";
 import { Icon } from "./icons";
@@ -56,6 +56,23 @@ export default function EntourageEditor({ w, onChange }: { w: Wedding; onChange:
     onChange(out);
   };
 
+  // Replaces the entourage with the printed one (lib/wedding.ts), in its order and all Approved. People in the list keep
+  // their nickname; entourage people not in it are removed; guest-only invites stay, after the entourage.
+  const applyPrinted = () => {
+    const key = (n: string) => n.trim().toLowerCase().replace(/\s+/g, " ");
+    const printed = defaultWedding.invites;
+    const inPrinted = new Set(printed.map((i) => key(i.name)));
+    const mine = new Map(w.invites.map((i) => [key(i.name), i]));
+    const dropped = w.invites.filter((i) => i.name.trim() && slotOf(i.role, w.customRoles) && !inPrinted.has(key(i.name)));
+    const msg = `Replace the entourage with the printed list (${printed.length} people, all Approved)?` +
+      (dropped.length ? `\n\nThese ${dropped.length} are not in it and will be removed:\n${dropped.map((i) => `• ${i.name}`).join("\n")}` : "");
+    if (!window.confirm(msg)) return;
+    const now = new Date().toISOString();
+    const entourage = printed.map((p) => ({ ...p, nickname: mine.get(key(p.name))?.nickname || p.nickname, status: "approved" as const, respondedAt: now }));
+    const guests = w.invites.filter((i) => !inPrinted.has(key(i.name)) && !(i.name.trim() && slotOf(i.role, w.customRoles)));
+    onChange([...entourage, ...guests]);
+  };
+
   type List = { key: string; label: string; addLabel: string; members: Member[]; role: string; bearers?: boolean };
   const builtIn = (g: Group): List => {
     const meta = GROUPS.find((x) => x.key === g)!;
@@ -105,6 +122,10 @@ export default function EntourageEditor({ w, onChange }: { w: Wedding; onChange:
 
   return (
     <>
+      <Card title="Printed entourage">
+        <p className="db-hint">Fill the Entourage with the full printed list, in its order, everyone Approved. Then press <b>Save</b>.</p>
+        <button type="button" className="db-btn" onClick={applyPrinted}><Icon name="invites" />Use the printed entourage</button>
+      </Card>
       {cards.map((card) => (
         <Card key={card.title} title={card.title}>
           <Grid cols={card.cols ?? 2}>{card.lists.map(renderList)}</Grid>

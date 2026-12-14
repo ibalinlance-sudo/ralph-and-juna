@@ -1237,11 +1237,12 @@ h1, h2, h3, h4, p { margin: 0; }
 .ent-col.is-left { text-align: right; }
 .ent-col.is-right { text-align: left; }
 .ent-split { text-align: center; }
-/* Principal Sponsors: one row per couple, Ninong right-aligned on the left, Ninang left-aligned on the right */
+/* Principal Sponsors: two per row as printed, left one right-aligned, right one left-aligned; a lone sponsor centred */
 .ent-couples li { display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(14px, 3vw, 28px); }
 .ent-couples li + li { margin-top: clamp(2px, .6vw, 5px); }
 .ent-couples .is-left { text-align: right; }
 .ent-couples .is-right { text-align: left; }
+.ent-couples li.is-solo { display: block; text-align: center; }
 
 /* trios: three centred columns; on phones two per row, the odd one centred underneath */
 .ent-trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px clamp(12px, 3vw, 28px); text-align: center; }

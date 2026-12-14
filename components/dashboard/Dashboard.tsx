@@ -412,8 +412,8 @@ export default function Dashboard({ initial, connected, invitesSource, sheetUrl,
                   onChange={(v) => up((d) => { d.music = v; })} hint="TikTok/YouTube links can't be played on the site — download the song as an MP3 first." />
                 {c.music !== defaultWedding.music && (
                   <div className="db-music-default">
-                    <p className="db-hint">The site also comes with <b>Walong Bilyon (Wedding Version)</b>, which is too large to upload here.</p>
-                    <button className="db-btn" onClick={() => up((d) => { d.music = defaultWedding.music; })}><Icon name="music" />Use Walong Bilyon</button>
+                    <p className="db-hint">The site also comes with <b>Through The Years (Mark Carpio)</b>, which is too large to upload here.</p>
+                    <button className="db-btn" onClick={() => up((d) => { d.music = defaultWedding.music; })}><Icon name="music" />Use Through The Years</button>
                   </div>
                 )}
               </Card>

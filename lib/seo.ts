@@ -10,7 +10,7 @@ export const siteUrl =
   (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:3000");
 const abs = (u: string) => new URL(u, siteUrl).toString();
 // earlier template defaults that dashboard saves may still hold: they mean "the default preview" now
-const LEGACY_IMAGES = new Set(["/og/save-the-date.jpg", "/og/link-preview.jpg"]);
+const LEGACY_IMAGES = new Set(["/og/save-the-date.jpg", "/og/link-preview.jpg", "/og/link-preview-ralph-juna.jpg"]);
 
 /** The link preview (Messenger, Viber, WhatsApp, Telegram, iMessage…) for the site, or for one guest's personal link. */
 export function shareMeta(w: Wedding, to?: string | null): Metadata {

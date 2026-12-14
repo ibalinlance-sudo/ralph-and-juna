@@ -26,8 +26,8 @@ export const defaultWedding = {
   meta: {
     title: "Ralph & Juna · January 22, 2027 · Wedding Invitation",
     description: "Together with their families, Ralph & Juna joyfully invite you to celebrate their wedding on Friday, January 22, 2027 — ceremony at 2:00 PM at San Carlos Borromeo Parish Church, Isulan, Sultan Kudarat, and reception to follow at SK Convention Center, Tacurong City. Open your invitation and kindly RSVP.",
-    // link preview shown in Messenger, Viber, WhatsApp, iMessage… (og/link-preview-ralph-juna.jpg, a 1200px JPG made from og/LinkPreview.png)
-    image: "/og/link-preview-ralph-juna.jpg",
+    // link preview shown in Messenger, Viber, WhatsApp, iMessage… (og/link-preview-ralph-juna-v2.jpg, a 1200px JPG made from og/newLinkPreview.png)
+    image: "/og/link-preview-ralph-juna-v2.jpg",
     imageWidth: 1200, // the real size of the picture above, sent with the preview so apps can lay it out before loading it
     imageHeight: 628,
   },

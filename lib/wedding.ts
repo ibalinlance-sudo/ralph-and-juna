@@ -408,6 +408,8 @@ export const defaultWedding = {
     "We invite you to join us as we receive the blessing of God on our marriage and share the joy of this beautiful beginning of our life together.",
 
   rsvp: {
+    // content revision: a deadline/message saved in the dashboard before this revision is replaced by the ones below
+    rev: 1,
     deadline: "January 2, 2027",
     // "A note on guests"
     message:

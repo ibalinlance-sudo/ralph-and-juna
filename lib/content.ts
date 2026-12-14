@@ -36,6 +36,11 @@ export async function getContent(opts: { fresh?: boolean } = {}): Promise<Loaded
       content.dressCode = defaultWedding.dressCode;
       content.motif = defaultWedding.motif;
     }
+    // an RSVP deadline/message saved before the current revision (lib/wedding.ts rsvp.rev) gives way to the built-in one
+    const savedRsvp = (res.content as { rsvp?: { rev?: number } } | undefined)?.rsvp;
+    if (savedRsvp && savedRsvp.rev !== defaultWedding.rsvp.rev) {
+      content.rsvp = { ...content.rsvp, rev: defaultWedding.rsvp.rev, deadline: defaultWedding.rsvp.deadline, message: defaultWedding.rsvp.message };
+    }
     const sheetInvites = normalizeInvites(res.invites); // [] until the Invites tab exists
     content.invites = sheetInvites.length ? sheetInvites : defaultWedding.invites; // the built-in entourage until the tab has names
     // the current Code.gs always sends `invites` (null when the tab is missing); older deployments don't send it
